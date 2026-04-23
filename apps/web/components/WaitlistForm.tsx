@@ -1,15 +1,15 @@
 "use client";
 
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, type SubmitEventHandler } from "react";
 import { ArrowRight } from "lucide-react";
-import { submitToApi } from "@/lib/submit";
+import { joinWaitlistAction } from "@/app/actions";
 import { z } from "zod";
 
 const waitlistSchema = z.object({
   whatsappNumber: z
     .string()
     .transform((val) => {
-      let cleaned = val.replace(/\s+/g, "").trim();
+      const cleaned = val.replace(/\s+/g, "").trim();
       // If it starts with 0 and is 10 digits (local format)
       if (/^0[0-9]{9}$/.test(cleaned)) {
         return "+233" + cleaned.substring(1);
@@ -25,8 +25,8 @@ const waitlistSchema = z.object({
     ),
   firstName: z.string().optional(),
   businessName: z.string().optional(),
-  email: z.string().email("Invalid email address").optional().or(z.literal("")),
-  source: z.string(),
+  email: z.email("Invalid email address").optional().or(z.literal("")),
+  source: z.literal("landing"),
 });
 
 type Status =
@@ -36,22 +36,17 @@ type Status =
   | { kind: "success" };
 
 interface WaitlistFormProps {
-  initialNumber?: string;
+  number: string;
+  onNumberChange: (value: string) => void;
 }
 
-export function WaitlistForm({ initialNumber = "" }: WaitlistFormProps) {
+export function WaitlistForm({ number, onNumberChange }: WaitlistFormProps) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [number, setNumber] = useState(initialNumber);
 
-  useEffect(() => {
-    if (initialNumber) {
-      setNumber(initialNumber);
-    }
-  }, [initialNumber]);
-
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const rawBody = {
       whatsappNumber: String(form.get("whatsappNumber") ?? "").trim(),
       firstName: String(form.get("firstName") ?? "").trim(),
@@ -60,20 +55,26 @@ export function WaitlistForm({ initialNumber = "" }: WaitlistFormProps) {
       source: "landing",
     };
 
-    const result = waitlistSchema.safeParse(rawBody);
+    const parsed = waitlistSchema.safeParse(rawBody);
 
-    if (!result.success) {
+    if (!parsed.success) {
       setStatus({
         kind: "error",
-        message: result.error.issues[0]?.message || "Invalid input"
+        message: parsed.error.issues[0]?.message || "Invalid input"
       });
       return;
     }
     setStatus({ kind: "submitting" });
     try {
-      await submitToApi("/api/waitlist", result.data);
+      const actionResult = await joinWaitlistAction(parsed.data);
+
+      if (!actionResult.success) {
+        throw new Error(actionResult.error);
+      }
+
       setStatus({ kind: "success" });
-      (event.target as HTMLFormElement).reset();
+      formElement.reset();
+      onNumberChange("");
     } catch (err) {
       console.error("Waitlist submission failed:", err);
       setStatus({
@@ -81,7 +82,7 @@ export function WaitlistForm({ initialNumber = "" }: WaitlistFormProps) {
         message: "Something went wrong. Please try again or contact us on WhatsApp.",
       });
     }
-  }
+  };
 
   if (status.kind === "success") {
     return (
@@ -102,7 +103,12 @@ export function WaitlistForm({ initialNumber = "" }: WaitlistFormProps) {
           type="tel"
           required
           value={number}
-          onChange={(e) => setNumber(e.target.value)}
+          onChange={(e) => {
+            onNumberChange(e.target.value);
+            if (status.kind === "error") {
+              setStatus({ kind: "idle" });
+            }
+          }}
           placeholder="024XXXXXXX or +233..."
           className="w-full px-6 py-4 rounded-2xl border border-zinc-200 focus:border-zinc-900 focus:outline-none transition-all font-medium text-lg pr-20"
         />

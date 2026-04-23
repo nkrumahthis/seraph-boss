@@ -30,7 +30,7 @@ export default function Home() {
         <DefinitionSection />
         <ModulesSection />
         <LeadMagnetSection />
-        <WaitlistSection id="waitlist" initialNumber={heroNumber} />
+        <WaitlistSection id="waitlist" number={heroNumber} onNumberChange={setHeroNumber} />
       </main>
       <Footer />
     </div>
@@ -337,7 +337,15 @@ function LeadMagnetSection() {
   );
 }
 
-function WaitlistSection({ id, initialNumber }: { id: string; initialNumber?: string }) {
+function WaitlistSection({
+  id,
+  number,
+  onNumberChange,
+}: {
+  id: string;
+  number: string;
+  onNumberChange: (value: string) => void;
+}) {
   return (
     <section id={id} className="py-32 px-6 bg-zinc-50 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10 pointer-events-none opacity-40">
@@ -352,7 +360,7 @@ function WaitlistSection({ id, initialNumber }: { id: string; initialNumber?: st
           </p>
         </div>
         
-        <WaitlistForm initialNumber={initialNumber} />
+        <WaitlistForm number={number} onNumberChange={onNumberChange} />
       </div>
     </section>
   );
