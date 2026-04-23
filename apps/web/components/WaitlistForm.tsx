@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type SubmitEventHandler } from "react";
+import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { joinWaitlistAction } from "@/app/actions";
 import { z } from "zod";
@@ -43,7 +43,7 @@ interface WaitlistFormProps {
 export function WaitlistForm({ number, onNumberChange }: WaitlistFormProps) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
-  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
