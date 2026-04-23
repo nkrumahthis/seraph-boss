@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { 
   ArrowRight, 
@@ -9,21 +12,25 @@ import {
   Clock, 
   Zap,
   TrendingUp,
-  AlertCircle
+  AlertCircle,
+  MessageCircleCheck,
+  Phone
 } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
 export default function Home() {
+  const [heroNumber, setHeroNumber] = useState("");
+
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900 font-sans selection:bg-amber-100 selection:text-amber-900">
       <Nav />
       <main>
-        <Hero />
+        <Hero initialValue={heroNumber} onValueChange={setHeroNumber} />
         <ProblemSection />
         <DefinitionSection />
         <ModulesSection />
         <LeadMagnetSection />
-        <WaitlistSection id="waitlist" />
+        <WaitlistSection id="waitlist" initialNumber={heroNumber} />
       </main>
       <Footer />
     </div>
@@ -53,7 +60,7 @@ function Nav() {
         <div className="flex items-center gap-4">
           <Link
             href="#waitlist"
-            className="text-sm font-bold bg-zinc-900 text-white px-5 py-2.5 rounded-full hover:bg-zinc-800 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-zinc-200"
+            className="text-sm font-bold bg-zinc-900 text-white px-5 py-2.5 rounded-full hover:bg-zinc-800 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-zinc-200 cursor-pointer"
           >
             Join Waitlist
           </Link>
@@ -63,7 +70,13 @@ function Nav() {
   );
 }
 
-function Hero() {
+function Hero({
+  initialValue,
+  onValueChange
+}: {
+  initialValue: string;
+  onValueChange: (val: string) => void
+}) {
   return (
     <section className="relative pt-32 pb-20 px-6 overflow-hidden">
       {/* Decorative Elements */}
@@ -93,14 +106,19 @@ function Hero() {
           <div className="relative w-full">
             <input 
               type="tel" 
-              placeholder="Your WhatsApp number"
+              value={initialValue}
+              onChange={(e) => onValueChange(e.target.value)}
+              placeholder="024XXXXXXX or +233..."
               className="w-full px-6 py-4 rounded-2xl border-2 border-zinc-200 focus:border-zinc-900 focus:outline-none transition-all text-lg font-medium"
             />
           </div>
-          <button className="w-full sm:w-auto whitespace-nowrap bg-zinc-900 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-zinc-800 transition-all shadow-xl shadow-zinc-200 flex items-center justify-center gap-2 group">
+          <Link
+            href="#waitlist"
+            className="w-full sm:w-auto whitespace-nowrap bg-zinc-900 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-zinc-800 transition-all shadow-xl shadow-zinc-200 flex items-center justify-center gap-2 group cursor-pointer"
+          >
             Get Early Access
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </Link>
         </div>
 
         <p className="mt-6 text-sm text-zinc-400 font-medium flex items-center justify-center gap-4">
@@ -295,7 +313,7 @@ function LeadMagnetSection() {
           </p>
           <Link 
             href="/tools" 
-            className="inline-flex items-center gap-2 text-zinc-900 font-bold hover:gap-4 transition-all group underline underline-offset-8 decoration-2 decoration-amber-400"
+            className="inline-flex items-center gap-2 text-zinc-900 font-bold hover:gap-4 transition-all group underline underline-offset-8 decoration-2 decoration-amber-400 cursor-pointer"
           >
             Explore Free Tools <ArrowRight className="w-5 h-5" />
           </Link>
@@ -319,7 +337,7 @@ function LeadMagnetSection() {
   );
 }
 
-function WaitlistSection({ id }: { id: string }) {
+function WaitlistSection({ id, initialNumber }: { id: string; initialNumber?: string }) {
   return (
     <section id={id} className="py-32 px-6 bg-zinc-50 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10 pointer-events-none opacity-40">
@@ -334,7 +352,7 @@ function WaitlistSection({ id }: { id: string }) {
           </p>
         </div>
         
-        <WaitlistForm />
+        <WaitlistForm initialNumber={initialNumber} />
       </div>
     </section>
   );
@@ -358,6 +376,20 @@ function Footer() {
             <p className="text-zinc-500 leading-relaxed mb-6">
               The modern Business Operating System for growth-minded SMEs in Ghana. Built for transparency, speed, and scale.
             </p>
+            <a
+              href="https://wa.me/233552577640"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-zinc-900 font-bold hover:text-amber-600 transition-colors cursor-pointer"
+            >
+              <span className="w-8 h-8 bg-zinc-100 rounded-full flex items-center justify-center">
+                <MessageCircleCheck className="w-4 h-4" />
+              </span>
+              <span className="w-8 h-8 bg-zinc-100 rounded-full flex items-center justify-center">
+                <Phone className="w-4 h-4" />
+              </span>
+              +233 55 257 7640
+            </a>
           </div>
           
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-12">
