@@ -41,7 +41,7 @@ No app or package imports a vendor SDK directly. All vendor interactions are iso
 3.2 Docker Compose
 All backend services run on a single Hetzner CX23 VM (€3.49/month post-April 2026 pricing). Nginx sits in front of the API for SSL termination via Certbot/Let's Encrypt.
 
-Services: api, worker, agent, redis, nginx. Postgres is external (Neon). Hetzner Object Storage is accessed via S3-compatible SDK.
+Services: api, worker, agent, postgres, redis, nginx. Postgres runs in Docker Compose for local and self-hosted environments. Hetzner Object Storage is accessed via S3-compatible SDK.
 
 3.3 Environments
 
@@ -323,7 +323,7 @@ Location: apps/web/app/tools/*
 Backend: Next.js API route handlers (route.ts per tool)
 Host: Vercel — serverless functions, no extra infrastructure
 PDF generation: @react-pdf/renderer — pure JS, works in Vercel serverless, React-native styling
-DB writes: Neon via packages/db — leads table only
+DB writes: Postgres via packages/db — leads table only
 
 No separate service. No extra Docker container. Next.js API routes handle PDF generation and contact capture server-side. The marketing site already runs on Vercel so serverless functions are included. The /tools hub page uses Next.js client-side routing to switch between tools without a page reload, updating the URL to the tool-specific route (/tools/invoice, /tools/payslip, etc.) for shareability and SEO indexability while keeping the single-page experience intact.
 

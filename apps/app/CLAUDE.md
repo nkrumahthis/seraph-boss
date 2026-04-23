@@ -13,7 +13,7 @@ Next.js 16.2.4 app, deployed to Vercel. The authenticated product — everything
 - **Styling:** Tailwind CSS v4 + shadcn/ui (same config as apps/web)
 - **Icons:** lucide-react
 - **Font:** Geist Sans + Geist Mono
-- **API calls:** fetch to `apps/api` (never call Neon directly from this app)
+- **API calls:** fetch to `apps/api` (never call Postgres directly from this app)
 - **No vendor SDKs** imported here — Clerk is the only exception because it must wrap the Next.js middleware
 
 ---

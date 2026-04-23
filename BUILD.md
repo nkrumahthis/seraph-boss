@@ -8,7 +8,7 @@ This file tells you what to build and in what order. Read CLAUDE.md first for ar
 
 These packages are imported by everything. Scaffold them first.
 
-1. `packages/db` — Drizzle schema + Neon client. Start with the core tables: `businesses`, `business_members`, `accounts`, `ledger_entries`, `inventory_items`, `inventory_movements`. Add the rest as needed per phase. See `packages/db/CLAUDE.md`.
+1. `packages/db` — Drizzle schema + shared Postgres client. Start with the core tables: `businesses`, `business_members`, `accounts`, `ledger_entries`, `inventory_items`, `inventory_movements`. Add the rest as needed per phase. See `packages/db/CLAUDE.md`.
 
 2. `packages/redis` — BullMQ client + queue name constants. Minimal: export a `createQueue(name)` helper and the queue name enum.
 

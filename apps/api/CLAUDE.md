@@ -222,7 +222,7 @@ PORT                        # defaults to 4000
 These are not yet in package.json — add them when building:
 
 ```text
-packages/db                 # Drizzle + Neon client
+packages/db                 # Drizzle + shared Postgres client
 packages/redis              # BullMQ + Redis client
 packages/integrations/clerk # Clerk SDK wrapper
 zod

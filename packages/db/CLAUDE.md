@@ -1,15 +1,15 @@
 # packages/db — Database Schema + Client
 
-Drizzle ORM with Neon (serverless Postgres). This package is the single source of truth for the database schema. Every app that needs DB access imports from here — never instantiates its own client.
+Drizzle ORM with Postgres. This package is the single source of truth for the database schema. Every app that needs DB access imports from here — never instantiates its own client.
 
 ---
 
 ## Stack
 
 - **ORM:** Drizzle ORM (`drizzle-orm`, `drizzle-kit`)
-- **Driver:** `@neondatabase/serverless` (HTTP-based, works in serverless + Docker)
+- **Driver:** `postgres` via `drizzle-orm/postgres-js`
 - **Migrations:** `drizzle-kit push` for development, `drizzle-kit migrate` for production
-- **Neon branches:** always branch on Neon first, validate migrations, then apply to prod
+- **Database target:** the shared Postgres instance defined in `docker-compose.yml`
 
 ---
 
@@ -326,7 +326,7 @@ export type { Business, BusinessMember, Account, InventoryItem, ... }
 ## Environment variables
 
 ```text
-DATABASE_URL    # Neon connection string — injected by Infisical
+DATABASE_URL    # Postgres connection string
 ```
 
 ---
@@ -334,12 +334,11 @@ DATABASE_URL    # Neon connection string — injected by Infisical
 ## Migration workflow
 
 ```text
-1. Create a Neon branch: neon branches create --name feat/my-migration
-2. Point DATABASE_URL at the branch
-3. pnpm drizzle-kit push       # applies schema changes to branch
-4. Test against the branch
-5. pnpm drizzle-kit migrate    # generate migration file
-6. Merge branch → apply to prod Neon database
+1. Start the Postgres service from `docker-compose.yml`
+2. Point `DATABASE_URL` at that database
+3. Run `pnpm --filter @repo/db db:generate` when you need migration SQL
+4. Run `pnpm --filter @repo/db migrate` to apply checked-in SQL migrations
+5. Test the apps against the shared Postgres instance
 ```
 
-Never run `drizzle-kit push` directly on the production database.
+Never point local migration commands at a production database.

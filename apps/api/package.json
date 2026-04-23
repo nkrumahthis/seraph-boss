@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@repo/db": "workspace:*",
+    "@repo/integrations-clerk": "workspace:*",
     "cors": "^2.8.5",
     "drizzle-orm": "^0.36.4",
     "express": "^5.2.1",

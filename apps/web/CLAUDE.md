@@ -166,7 +166,7 @@ Do not import from `@clerk/nextjs`, `openai`, `@paystack/*`, etc. directly in th
 ## Environment variables (from Infisical)
 
 ```
-DATABASE_URL          # Neon connection string
+DATABASE_URL          # Postgres connection string
 OPENAI_API_KEY        # via packages/integrations/openai
 ```
 
