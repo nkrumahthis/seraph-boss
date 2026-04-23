@@ -17,6 +17,7 @@ import {
   Phone
 } from "lucide-react";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { Logo } from "@/components/Logo";
 
 export default function Home() {
   const [heroNumber, setHeroNumber] = useState("");
@@ -41,15 +42,9 @@ function Nav() {
   return (
     <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-zinc-200/50">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg tracking-tighter">B</span>
-          </div>
-          <div className="flex flex-col -space-y-1">
-            <span className="text-lg font-bold tracking-tight text-zinc-900 font-heading">BOSS</span>
-            <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">by Seraph</span>
-          </div>
-        </div>
+        <Link href="/" className="hover:opacity-80 transition-opacity">
+          <Logo />
+        </Link>
         
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-500">
           <Link href="#problem" className="hover:text-zinc-900 transition-colors">The Problem</Link>
@@ -372,15 +367,9 @@ function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between gap-12 mb-20">
           <div className="max-w-xs">
-            <div className="flex items-center gap-2.5 mb-6">
-              <div className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg tracking-tighter">B</span>
-              </div>
-              <div className="flex flex-col -space-y-1">
-                <span className="text-lg font-bold tracking-tight text-zinc-900">BOSS</span>
-                <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">by Seraph</span>
-              </div>
-            </div>
+            <Link href="/" className="inline-block hover:opacity-80 transition-opacity">
+              <Logo className="mb-6" />
+            </Link>
             <p className="text-zinc-500 leading-relaxed mb-6">
               The modern Business Operating System for growth-minded SMEs in Ghana. Built for transparency, speed, and scale.
             </p>

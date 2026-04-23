@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "BOSS — Business Operating System for Ghanaian SMEs",
   description:
     "Track your cash, stock, and payroll in one place. Built for how Ghanaian small businesses actually work. Free 14-day trial.",
+  icons: {
+    icon: "/logo.svg",
+  },
 };
 
 export default function RootLayout({
