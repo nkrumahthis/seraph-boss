@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/build
+**/coverage
+**/.env
+**/.env.local
+.git
+.github
+.vscode
+.idea

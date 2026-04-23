@@ -11,6 +11,7 @@ import {
   TrendingUp,
   AlertCircle
 } from "lucide-react";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
 export default function Home() {
   return (
@@ -79,7 +80,7 @@ function Hero() {
 
         <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.1] mb-8 text-zinc-900 font-heading">
           Stop Guessing. <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-amber-600">
+          <span className="text-transparent bg-clip-text bg-linear-to-r from-zinc-900 via-zinc-800 to-amber-600">
             Start Running Your Business.
           </span>
         </h1>
@@ -138,10 +139,10 @@ function ProblemSection() {
           <div>
             <h2 className="text-sm font-bold text-amber-500 uppercase tracking-[0.2em] mb-4 font-heading">The Reality</h2>
             <h3 className="text-4xl sm:text-5xl font-bold leading-tight mb-8 font-heading">
-              Running a business shouldn't feel like fighting a fire every morning.
+              Running a business shouldn&apos;t feel like fighting a fire every morning.
             </h3>
             <p className="text-xl text-zinc-400 mb-12 leading-relaxed">
-              Most Ghanaian SMEs run on a patchwork of disconnected tools. When your money moves, your records don't. That gap is where profit disappears.
+              Most Ghanaian SMEs run on a patchwork of disconnected tools. When your money moves, your records don&apos;t. That gap is where profit disappears.
             </p>
             
             <div className="space-y-6">
@@ -158,7 +159,7 @@ function ProblemSection() {
           </div>
           
           <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent rounded-3xl blur-2xl group-hover:blur-3xl transition-all" />
+            <div className="absolute inset-0 bg-linear-to-tr from-amber-500/20 to-transparent rounded-3xl blur-2xl group-hover:blur-3xl transition-all" />
             <div className="relative aspect-square bg-zinc-800 rounded-3xl border border-white/10 flex flex-col p-8 shadow-2xl">
               <div className="mb-auto">
                 <div className="flex items-center justify-between mb-8">
@@ -177,7 +178,7 @@ function ProblemSection() {
                   <span className="font-bold text-amber-500 uppercase tracking-widest text-xs">Fragmented Operations</span>
                 </div>
                 <p className="text-sm text-zinc-400 leading-relaxed italic">
-                  "I spend more time fixing records than I do finding customers."
+                  &quot;I spend more time fixing records than I do finding customers.&quot;
                 </p>
               </div>
             </div>
@@ -198,7 +199,7 @@ function DefinitionSection() {
         </h3>
         <p className="text-2xl text-zinc-600 leading-relaxed mb-12">
           BOSS stands for <span className="font-bold text-zinc-900 italic">Business Operating System</span>. 
-          It's not just another app — it's the core engine of your company.
+          It&apos;s not just another app — it&apos;s the core engine of your company.
         </p>
         
         <div className="grid sm:grid-cols-3 gap-8 text-left">
@@ -207,7 +208,7 @@ function DefinitionSection() {
               <Zap className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-xl mb-3">Modular</h4>
-            <p className="text-zinc-500 leading-relaxed">Start with just the Cash Ledger. Add Inventory when you're ready. No complex setups.</p>
+            <p className="text-zinc-500 leading-relaxed">Start with just the Cash Ledger. Add Inventory when you&apos;re ready. No complex setups.</p>
           </div>
           <div className="p-6">
             <div className="w-12 h-12 bg-zinc-50 rounded-xl flex items-center justify-center mb-6 text-zinc-900">
@@ -290,7 +291,7 @@ function LeadMagnetSection() {
           <h2 className="text-sm font-bold text-zinc-400 uppercase tracking-[0.2em] mb-4 font-heading">Get Value First</h2>
           <h3 className="text-4xl font-bold text-zinc-900 mb-6 font-heading">Free tools for every Ghanaian business owner.</h3>
           <p className="text-lg text-zinc-600 mb-8 leading-relaxed">
-            We've built professional generators for invoices, payslips, and stock sheets. No account required. Genuinely free, with perfect GHS formatting.
+            We&apos;ve built professional generators for invoices, payslips, and stock sheets. No account required. Genuinely free, with perfect GHS formatting.
           </p>
           <Link 
             href="/tools" 
@@ -300,16 +301,16 @@ function LeadMagnetSection() {
           </Link>
         </div>
         <div className="flex-1 grid grid-cols-2 gap-4">
-          <div className="aspect-[4/3] bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center justify-center p-6 text-center">
+          <div className="aspect-4/3 bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center justify-center p-6 text-center">
             <span className="text-sm font-bold text-zinc-400">Invoice Generator</span>
           </div>
-          <div className="aspect-[4/3] bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center justify-center p-6 text-center">
+          <div className="aspect-4/3 bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center justify-center p-6 text-center">
             <span className="text-sm font-bold text-zinc-400">Payslip Generator</span>
           </div>
-          <div className="aspect-[4/3] bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center justify-center p-6 text-center">
+          <div className="aspect-4/3 bg-zinc-50 rounded-2xl border border-zinc-100 flex items-center justify-center p-6 text-center">
             <span className="text-sm font-bold text-zinc-400">Stock Calculator</span>
           </div>
-          <div className="aspect-[4/3] bg-zinc-900 rounded-2xl flex items-center justify-center p-6 text-center text-white">
+          <div className="aspect-4/3 bg-zinc-900 rounded-2xl flex items-center justify-center p-6 text-center text-white">
             <span className="text-sm font-bold">More Coming Soon</span>
           </div>
         </div>
@@ -322,48 +323,18 @@ function WaitlistSection({ id }: { id: string }) {
   return (
     <section id={id} className="py-32 px-6 bg-zinc-50 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10 pointer-events-none opacity-40">
-        <div className="absolute top-0 left-1/2 w-[800px] h-[800px] bg-amber-200/30 rounded-full blur-[120px]" />
+        <div className="absolute top-0 left-1/2 w-200 h-200 bg-amber-200/30 rounded-full blur-[120px]" />
       </div>
 
       <div className="max-w-4xl mx-auto bg-white p-12 sm:p-20 rounded-[3rem] border border-zinc-200 shadow-2xl relative">
         <div className="text-center mb-12">
           <h2 className="text-4xl sm:text-5xl font-extrabold text-zinc-900 mb-6 tracking-tight font-heading">Join the Early Access List</h2>
           <p className="text-xl text-zinc-500 leading-relaxed max-w-2xl mx-auto font-medium">
-            We're onboarding businesses in small batches to ensure high-quality support. Reserve your spot today and get a <span className="text-zinc-900 font-bold">Free Operations Audit</span> when we launch.
+            We&apos;re onboarding businesses in small batches to ensure high-quality support. Reserve your spot today and get a <span className="text-zinc-900 font-bold">Free Operations Audit</span> when we launch.
           </p>
         </div>
         
-        <form className="max-w-lg mx-auto space-y-4">
-          <input 
-            type="tel" 
-            placeholder="WhatsApp Number" 
-            className="w-full px-6 py-4 rounded-2xl border border-zinc-200 focus:border-zinc-900 focus:outline-none transition-all font-medium text-lg"
-          />
-          <div className="grid sm:grid-cols-2 gap-4">
-            <input 
-              type="text" 
-              placeholder="First Name" 
-              className="w-full px-6 py-4 rounded-2xl border border-zinc-200 focus:border-zinc-900 focus:outline-none transition-all font-medium"
-            />
-            <input 
-              type="text" 
-              placeholder="Business Name" 
-              className="w-full px-6 py-4 rounded-2xl border border-zinc-200 focus:border-zinc-900 focus:outline-none transition-all font-medium"
-            />
-          </div>
-          <input 
-            type="email" 
-            placeholder="Email Address (Optional)" 
-            className="w-full px-6 py-4 rounded-2xl border border-zinc-200 focus:border-zinc-900 focus:outline-none transition-all font-medium"
-          />
-          <button className="w-full bg-zinc-900 text-white px-8 py-5 rounded-2xl font-bold text-xl hover:bg-zinc-800 transition-all shadow-xl shadow-zinc-200 flex items-center justify-center gap-3 active:scale-[0.98] font-heading">
-            Join the Waitlist
-            <ArrowRight className="w-6 h-6" />
-          </button>
-          <p className="text-center text-zinc-400 text-sm font-medium">
-            By joining, you agree to receive early access updates via email and WhatsApp.
-          </p>
-        </form>
+        <WaitlistForm />
       </div>
     </section>
   );
